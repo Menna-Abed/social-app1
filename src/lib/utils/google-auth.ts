@@ -10,7 +10,7 @@ export async function verifyGoogleToken(idToken: string) {
             idToken: idToken,
             audience: [env.google.webClientId, env.google.iosClientId]
         });
-        return ticket.getPayload();// {id,name,email,pp,...}
+        return ticket.getPayload(); 
     } catch (err) {
         throw new AppError('invalid google token', 403);
     }
